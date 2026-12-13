@@ -9,6 +9,21 @@ import { join } from "node:path";
 const entry =
   "Lovely design, but it cries at commercials, forgets why it entered rooms, and sells sleep back to me as luxury DLC. ★★☆☆☆";
 
+// Validate the entry against the bounty rules before writing anything.
+const charCount = [...entry].length;
+if (charCount < 1 || charCount > 180) {
+  throw new Error(`Entry must be 1-180 characters, got ${charCount}`);
+}
+
+const wordCount = entry.trim().split(/\s+/).filter(Boolean).length;
+if (wordCount > 25) {
+  throw new Error(`Entry must be at most 25 words, got ${wordCount}`);
+}
+
+if (!/[★☆]+$/.test(entry.trim())) {
+  throw new Error("Entry must close with a star rating (★/☆)");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 try {
